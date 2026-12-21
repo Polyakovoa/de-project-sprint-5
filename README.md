@@ -89,6 +89,7 @@
         ├── load_ranks_dag.py                     # STG: бонусная система (PostgreSQL)
         ├── load_ordersystem_orders_dag.py        # STG: заказы (MongoDB)
         ├── load_ordersystem_users_dag.py         # STG: пользователи (MongoDB)
+        ├── load_ordersystem_restaurants_dag.py   # STG: рестораны (MongoDB)		
         ├── load_api_stg_dag.py                   # STG: курьеры и доставки (API)
         ├── load_dds_dm_couriers_dag.py           # DDS: курьеры
         ├── load_dds_dm_users_dag.py              # DDS: пользователи, рестораны,
@@ -183,7 +184,7 @@ docker compose up -d
 В порядке зависимостей (или просто дождаться расписания — каждый DAG работает раз в 15 минут):
 
 1. `load_bonus_system_dag` — загрузка `ranks`, `users`, `outbox` из PostgreSQL бонусной системы в STG.
-2. `sprint5_stg_order_system_users`, `sprint5_stg_order_system_orders` — пользователи и заказы из MongoDB в STG.
+2. `sprint5_stg_order_system_users`, `sprint5_stg_order_system_orders`, `sprint5_stg_order_system_restaurants` — пользователи, заказы и рестораны из MongoDB в STG.
 3. `sprint5_api_stg_dag` — курьеры и доставки за последние 7 дней из API в STG.
 4. `sprint5_dds_dm_couriers` — измерение курьеров в DDS.
 5. `sprint5_dds_dm_users` — измерения пользователей/ресторанов/продуктов/времени, заказы, факты продаж, факты доставок, связь заказов с курьерами.
@@ -203,6 +204,7 @@ docker compose up -d
 | `sprint5_dds_dm_couriers` | `load_dds_dm_couriers_dag.py` | DDS: `dm_couriers` ← `stg.api_couriers` | `0/15 * * * *` |
 | `sprint5_dds_dm_users` | `load_dds_dm_users_dag.py` | DDS: все измерения и факты из STG | `0/15 * * * *` |
 | `sprint5_cdm_dm_settlement_report` | `load_cdm_dm_settlement_report_dag.py` | CDM: витрины `dm_settlement_report`, `dm_courier_ledger` | `0/15 * * * *` |
+| `sprint5_stg_order_system_restaurants` | `load_ordersystem_restaurants_dag.py` | STG ← MongoDB коллекция `restaurants` | `0/15 * * * *` |
 
 ---
 
