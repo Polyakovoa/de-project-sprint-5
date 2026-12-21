@@ -301,6 +301,11 @@ UNION ALL SELECT 'dds.dm_couriers', COUNT(*) FROM dds.dm_couriers
 UNION ALL SELECT 'dds.fct_deliveries', COUNT(*) FROM dds.fct_deliveries
 UNION ALL SELECT 'cdm.dm_courier_ledger', COUNT(*) FROM cdm.dm_courier_ledger
 UNION ALL SELECT 'cdm.dm_settlement_report', COUNT(*) FROM cdm.dm_settlement_report;
+UNION ALL SELECT 'stg.ordersystem_restaurants', COUNT(*) FROM stg.ordersystem_restaurants
+UNION ALL SELECT 'dds.dm_restaurants', COUNT(*) FROM dds.dm_restaurants
+UNION ALL SELECT 'dds.dm_products', COUNT(*) FROM dds.dm_products
+UNION ALL SELECT 'dds.dm_orders', COUNT(*) FROM dds.dm_orders
+UNION ALL SELECT 'dds.fct_product_sales', COUNT(*) FROM dds.fct_product_sales
 
 -- Сводка по витрине курьеров
 SELECT settlement_year, settlement_month,
